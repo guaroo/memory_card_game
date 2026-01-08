@@ -1,15 +1,11 @@
-const styles = {
-    maxWidth: '60px',
-}
-
 function Card ({name, image, handleClick}) {
     return (
-        <div className="card" onClick={handleClick} style={styles}>
+        <div className="card" onClick={handleClick}>
             <img 
                 src={image}
                 alt={name}
-                height="50px"
-                width="50px"
+                height="100px"
+                width="100px"
             />
             <p>{name}</p>
         </div>

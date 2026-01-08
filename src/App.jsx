@@ -19,21 +19,41 @@ function App() {
   const [score, setScore] = useState(0)
   const [bestScore, setBestScore] = useState(0)
   const [gameStarted, setGameStarted] = useState(false)
+  const [pressed, setPressed] = useState([])
 
-  const handleScoreClick = () => {
-    setScore(score + 1)
+  const handleScoreClick = (cardName) => {
+    setScore(score + 1);
+    if (pressed.includes(cardName))
+    {
+      if (score > bestScore) {
+        setBestScore(score)
+        setScore(0)
+      }
+      setGameStarted(false)
+      setPressed([]);
+    }
+    else
+      setPressed([...pressed, cardName]);
+    handleShuffleCards();
+  }
+
+  const handleShuffleCards = () => {
+    CARD_IMAGES.sort(() => Math.random() - 0.5);
   }
 
   useEffect(() => {
-    setScore(0)
+    setScore(0);
+    handleShuffleCards();
   }, [])
 
   const handleStartGame = () => {
     setGameStarted(true)
+    setPressed([]);
   }
 
   const handleEndGame = () => {
     setGameStarted(false)
+    setPressed([]);
     if (score > bestScore) {
       setBestScore(score)
       setScore(0)
@@ -57,17 +77,17 @@ function App() {
               <p>Score: {score}</p>
               <button onClick={handleEndGame}>End Game</button>
             </div>
-            <div className='card-container'>
-              {CARD_IMAGES.map((card) => (
-                <div key={card.name}>
-                  <Card
-                    name={card.name}
-                    image={card.src}
-                    handleClick={handleScoreClick}
-                  />
-                </div>
-              ))}
-            </div>
+          </div>
+          <div className='card-container'>
+            {CARD_IMAGES.map((card) => (
+              <div key={card.name}>
+                <Card
+                  name={card.name}
+                  image={card.src}
+                  handleClick={() => handleScoreClick(card.name)} 
+                />
+              </div>
+            ))}
           </div>
         </div>
     </>
